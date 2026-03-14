@@ -59,13 +59,61 @@ struct ContentView: View {
                             
                             NavigationLink(destination: Text("Cart")) {
                                 MenuCard(
-                                    
+                                    emoji: "🛒",
+                                    title: "View Order",
+                                    subtitle: cart.totalItems > 0 ? "\(cart.totalItems) item(s) $\(String(format: "%.2f", cart.totalPrice))" : "Your cart is empty",
+                                    color: Color(red: 0.25, green: 0.65, blue: 0.45)
                                 )
                             }
+                            .buttonStyle(PlainButtonStyle())
                         }
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 40)
                     }
                 }
             }
+            .navigationBarHidden(true)
         }
+    }
+}
+
+struct MenuCard: View {
+    let emoji: String
+    let title: String
+    let subtitle: String
+    let color: Color
+    
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(color.opacity(0.2))
+                    .frame(width: 60, height: 60)
+                Text(emoji)
+                    .font(.system(size: 30))
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.system(size: 18, weight: .semibold, design: .serif))
+                    .foregroundColor(Color(red: 0.95, green: 0.88, blue: 0.72))
+                Text(subtitle)
+                    .font(.system(size: 13))
+                    .foregroundColor(Color(red: 0.70, green: 0.60, blue: 0.48))
+            }
+            
+            Spacer()
+            
+            Image(systemName: "chevron.right")
+                .foregroundColor(color.opacity(0.8))
+                .font(.system(size: 14, weight: .semibold))
+        }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 18)
+                .fill(Color(red: 0.22, green: 0.16, blue: 0.10))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(color.opacity(0.3), lineWidth: 1)
+                ))
     }
 }
