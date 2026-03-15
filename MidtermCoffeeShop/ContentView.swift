@@ -37,7 +37,7 @@ struct ContentView: View {
                         
                         //menu cards
                         VStack(spacing: 16) {
-                            NavigationLink(destination: Text("Custom Drink")) {
+                            NavigationLink(destination: CustomDrinkView()) {
                                 MenuCard(
                                     emoji: "☕",
                                     title: "Build Your Drink",
