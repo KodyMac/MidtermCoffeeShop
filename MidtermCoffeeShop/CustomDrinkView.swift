@@ -90,7 +90,7 @@ struct CustomDrinkView: View {
                     .background(Color(red: 0.2, green: 0.1, blue: 0.8))
                     
                     //drink picker
-                    VStack(alignement: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 12) {
                         Text("CHOOSE YOUR DRINK")
                             .font(.system(size: 12, weight: .bold))
                             .foregroundColor(Color(red: 0.75, green: 0.6, blue: 0.5))
@@ -122,7 +122,118 @@ struct CustomDrinkView: View {
                         .pickerStyle(.segmented)
                     }
                     .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.2, green: 0.15, blue: 0.1)))
+                    .padding(.horizontal,20)
+                    
+                    //milk picker
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("MILK")
+                            .font(.system(size:12, weight: .bold))
+                            .foregroundColor(Color(red: 0.75, green: 0.6, blue: 0.5))
+                            .tracking(1.5)
+                        
+                        Picker("Milk", selection: $selectedMilk) {
+                            ForEach(milkOptions, id: \.self) { milk in Text(milk).tag(milk)}
+                        }
+                        .pickerStyle(.menu)
+                        .tint(Color(red: 0.85, green:0.55, blue: 0.25))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.2, green: 0.15, blue: 0.1)))
+                    .padding(.horizontal,20)
+                    
+                    //toggles
+                    VStack(alignment: .leading, spacing:0) {
+                        Text("CUSTOMIZATIONS")
+                            .font(.system(size:12,weight: .bold))
+                            .foregroundColor(Color(red: 0.75, green: 0.6, blue: 0.5))
+                            .tracking(1.5)
+                            .padding(.bottom, 12)
+                        
+                        ForEach([
+                            ("Extra Espresso Shot", "+$0.75", $extraShot),
+                            ("Decaf", "No extra charge", $decaf),
+                            ("Oat Milk", "+$0.60", $oatMilkUpgrade),
+                            ("Vanilla Syrup", "+$0.50", $vanillaSyrup),
+                            ("Caramel Drizzle", "+$0.50", $caramelDrizzle)
+                        ], id: \.0) {label, detail, binding in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(label)
+                                        .foregroundColor(Color(red: 0.9, green: 0.8, blue: 0.65))
+                                    Text(detail)
+                                        .font(.system(size:12))
+                                        .foregroundColor(Color(red: 0.6, green: 0.5, blue: 0.4))
+                                }
+                                Spacer()
+                                Toggle("", isOn: binding)
+                                    .tint(Color(red: 0.85, green: 0.55, blue: 0.25))
+                            }
+                            .padding(.vertical,8)
+                            Divider().background(Color(red: 0.3, green: 0.2, blue: 0.15))
+                        }
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.2, green: 0.15, blue: 0.1)))
+                    .padding(.horizontal, 20)
+                    
+                    //stepper
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("QUANTITY")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundColor(Color(red: 0.75, green: 0.6, blue: 0.5))
+                            .tracking(1.5)
+                        
+                        HStack {
+                            Text("How many?")
+                                .foregroundColor(Color(red: 0.8, green: 0.7, blue: 0.5))
+                            Spacer()
+                            Stepper("\(quantity)", value: $quantity, in: 1...10)
+                                .foregroundColor(Color(red:0.95,green: 0.85, blue: 0.65))
+                        }
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.2, green: 0.15, blue: 0.1)))
+                    .padding(.horizontal, 20)
+                    
+                    //add to cart button
+                    Button(action: addToCart) {
+                        HStack {
+                            Image(systemName: "cart.badge.plus")
+                            Text("Add to Cart: $\(String(format: "%.2f", calculatedPrice))")
+                                .font(.system(size:17, weight: .semibold))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 18)
+                        .background(Color(red: 0.85, green: 0.55, blue: 0.25))
+                        .foregroundColor(.white)
+                        .cornerRadius(16)
+                    }
+                    .padding(.horizontal,20)
+                    .padding(.bottom, 30)
             }
+                .padding(.top, 16)
         }
+    }
+        .navigationTitle("Build Your Drink")
+        .navigationBarTitleDisplayMode(.large)
+        .alert("Added to Cart!", isPresented: $showAddedAlert) {
+            Button("Keep Ordering") { }
+            Button("View Cart") { dismiss() }
+        } message: {
+            Text("\(quantity)x \(drinkDescription) added for $\(String(format: "%.2f", calculatedPrice))")
+        }
+        }
+    func addToCart() {
+        let item = CartItem(
+            name: drinkDescription,
+            desc: "\(selectedSize) \(selectedDrink) customized",
+            price: calculatedPrice / Double(quantity),
+            quantity: quantity,
+            emoji: "☕"
+            )
+        cart.addItem(item)
+        showAddedAlert = true
     }
 }
