@@ -47,7 +47,7 @@ struct ContentView: View {
                             }
                             .buttonStyle(PlainButtonStyle())
                             
-                            NavigationLink(destination: Text("Specialty Drinks")) {
+                            NavigationLink(destination: SpecialtyDrinksView()) {
                                 MenuCard(
                                     emoji: "🌟",
                                     title: "Specialty Drinks",
