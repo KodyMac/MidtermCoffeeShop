@@ -134,6 +134,11 @@ struct PaymentView: View {
                 }
                 .padding(.top, 16)
             }
+            .navigationTitle("Checkout")
+            .navigationBarTitleDisplayMode(.large)
+            .navigationDestination(isPresented: $navigateToConfirm) {
+                OrderConfirmView()
+            }
         }
     }
     var paymentIcon: String {
@@ -152,4 +157,3 @@ struct PaymentView: View {
         }
     }
 }
-
