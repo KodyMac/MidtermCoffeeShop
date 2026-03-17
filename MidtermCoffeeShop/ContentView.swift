@@ -57,7 +57,7 @@ struct ContentView: View {
                             }
                             .buttonStyle(PlainButtonStyle())
                             
-                            NavigationLink(destination: Text("Cart")) {
+                            NavigationLink(destination: CartView()) {
                                 MenuCard(
                                     emoji: "🛒",
                                     title: "View Order",
