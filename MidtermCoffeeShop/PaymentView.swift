@@ -89,8 +89,67 @@ struct PaymentView: View {
                     .padding(.horizontal, 20)
                     
                     //payment method
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("PAYMENT METHOD")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundColor(Color(red: 0.65, green: 0.55, blue: 0.42))
+                            .tracking(2)
+                        
+                        Picker("Payment Method", selection: $selectedPayMethod) {
+                            ForEach(paymentMethods, id: \.self) { method in Text(method).tag(method)}
+                        }
+                        .pickerStyle(.segmented)
+                        HStack(spacing:10) {
+                            Image(systemName: "paymentIcon")
+                                .foregroundColor(Color(red: 0.85, green: 0.55, blue: 0.25))
+                            Text("Paying with \(selectedPayMethod)")
+                                .font(.system(size:14))
+                                .foregroundColor(Color(red: 0.75, green: 0.65, blue: 0.5))
+                        }
+                    }
+                    .padding(18)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color(red: 0.2, green: 0.14, blue: 0.1)))
+                    .padding(.horizontal, 20)
+                    
+                    //pay button
+                    Button(action: processPayment) {
+                        HStack(spacing: 10) {
+                            if isProcessing {
+                                ProgressView().tint(.white)
+                            } else {
+                                Image(systemName: "checkmark.shield.fill")
+                            }
+                            Text(isProcessing ? "Processing..." : "Pay Now  $\(String(format: "%.2f", total))")
+                                .font(.system(size: 17, weight: .semibold))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 18)
+                        .background(total > 0 ? Color(red: 0.85, green: 0.55, blue: 0.25): Color.gray.opacity(0.4))
+                        .foregroundColor(total > 0 ? .white: Color.gray)
+                        .cornerRadius(14)
+                    }
+                    .disabled(total == 0 || isProcessing)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 30)
                 }
+                .padding(.top, 16)
             }
         }
     }
+    var paymentIcon: String {
+        switch selectedPayMethod {
+        case "Apple Pay": return "apple.logo"
+        case "Cash": return "banknote"
+        case "Gift Card": return "gift"
+        default: return "creditcard"
+        }
+    }
+    func processPayment() {
+        isProcessing = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            isProcessing = false
+            navigateToConfirm = true
+        }
+    }
 }
+

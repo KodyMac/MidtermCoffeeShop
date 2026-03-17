@@ -12,7 +12,7 @@ struct CartView: View {
     @Environment(\.dismiss) var dismiss
     
     var subtotal: Double { cart.totalPrice }
-    var tax: Double { cart.totalPrice * 0.08 } //too complicated?
+    var tax: Double { cart.totalPrice * 0.08 }
     var total: Double { subtotal + tax }
     
     var body: some View {
@@ -99,7 +99,7 @@ struct CartView: View {
                     //bottom buttons
                     VStack(spacing: 10) {
                         Divider().background(Color(red: 0.3, green: 0.2, blue: 0.15))
-                        NavigationLink(destination: Text("Payment")) {
+                        NavigationLink(destination: PaymentView()) {
                             Text("Proceed to checkout")
                                 .font(.system(size: 17, weight: .semibold))
                                 .frame(maxWidth: .infinity)
