@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Combine
 
 struct CartItem: Identifiable {
     let id = UUID()
@@ -14,11 +15,11 @@ struct CartItem: Identifiable {
     var price: Double
     var quantity: Int
     var emoji: String
+    
 }
 
-@Observable
-class CartModel {
-    var items: [CartItem] = []
+class CartModel: ObservableObject {
+    @Published var items: [CartItem] = []
     
     var totalPrice: Double {
         items.reduce(0) { $0 + ($1.price * Double($1.quantity)) }
@@ -35,7 +36,6 @@ class CartModel {
             items.append(item)
         }
     }
-    
     func removeItem(at offsets: IndexSet) {
         items.remove(atOffsets: offsets)
     }

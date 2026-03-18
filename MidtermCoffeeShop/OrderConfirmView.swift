@@ -8,42 +8,37 @@
 import SwiftUI
 
 struct OrderConfirmView: View {
-    @Environment(CartModel.self) private var cart
+    @EnvironmentObject var cart: CartModel
     @Environment(\.dismiss) var dismiss
-    
+
     var body: some View {
-        ZStack {
-            Color(red: 0.12, green: 0.09, blue: 0.06).ignoresSafeArea()
-            VStack(spacing:24) {
-                Spacer()
-                Text("Order Successful!")
-                    .font(.system(size: 32, weight: .bold, design: .serif))
-                    .foregroundColor(Color(red: 0.95, green: 0.9, blue: 0.72))
-                Text("Your order has been placed.")
-                    .font(.system(size:16))
-                    .foregroundColor(Color(red: 0.7, green: 0.8, blue: 0.65))
-                Spacer()
-                
-                Button(action: startNewOrder) {
-                    Text("Start a new order")
-                        .font(.system(size:17, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 18)
-                        .background(Color(red: 0.85, green: 0.55, blue: 0.25))
-                        .foregroundColor(.white)
-                        .cornerRadius(14)
-                }
-                .padding(.horizontal, 30)
-                .padding(.bottom, 40)
+        VStack(spacing: 24) {
+            Spacer()
+
+            Text("✅")
+                .font(.system(size: 80))
+
+            Text("Order Successful!")
+                .font(.largeTitle)
+                .bold()
+
+            Text("Your order has been placed.")
+                .foregroundColor(.secondary)
+
+            Spacer()
+
+            Button("Start a New Order") {
+                cart.clearCart()
+                dismiss()
             }
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 20)
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(Color.brown)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+            .padding(.horizontal)
+            .padding(.bottom, 40)
         }
         .navigationBarBackButtonHidden(true)
-    }
-    
-    func startNewOrder() {
-        cart.clearCart()
-        dismiss()
     }
 }

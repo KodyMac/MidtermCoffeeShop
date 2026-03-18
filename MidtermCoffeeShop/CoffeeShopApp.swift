@@ -9,12 +9,12 @@ import SwiftUI
 
 @main
 struct CoffeeShopApp: App {
-    @State private var cart = CartModel()
+    @StateObject private var cart = CartModel()
     
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environment(cart)
+                .environmentObject(cart)
         }
     }
 }
